@@ -1,0 +1,119 @@
+/* ==============================================
+   globals.css — переменные тем
+   Подключается только в App.vue <style> (не scoped)
+   ============================================== */
+
+/* ── ТЁМНАЯ ТЕМА (без изменений) ──────────── */
+:root,
+[data-theme="dark"] {
+  --neon-blue:      #6366f1;
+  --neon-pink:      #ec4899;
+  --neon-purple:    #8b5cf6;
+
+  --bg-main:        #0d0d1a;
+  --bg-card:        #13131f;
+  --bg-card-hover:  #1a1a2e;
+  --bg-input:       #1a1a2e;
+  --border-color:   #2a2a3e;
+
+  --text-main:      #f1f1f8;
+  --text-secondary: #8888bb;
+  --text-muted:     #4a4a7a;
+
+  --card-shadow:    0 4px 24px rgba(0,0,0,0.35);
+  --header-bg:      rgba(10,10,20,0.92);
+  --header-border:  rgba(99,102,241,0.2);
+  --sidebar-bg:     rgba(8,8,18,0.98);
+  --sidebar-border: #1e1e30;
+  --header-height:  68px;
+}
+
+/* ── СВЕТЛАЯ ТЕМА: Blush Cream ─────────────
+   Кремово-розовый · мягко, элегантно
+   Фон:    #faf4f5  (очень тёплый кремовый)
+   Карточки: #ffffff (белые, контраст с фоном)
+   Границы: #e0c8cc (розово-бежевые)
+   Текст:   #3d1f26 (тёмно-малиновый, не чёрный)
+   Акцент:  #c0606e (малиновый) → кнопки/ссылки
+   ─────────────────────────────────────────── */
+[data-theme="light"] {
+  --neon-blue:      #c0606e;   /* малиновый вместо синего — акцент темы */
+  --neon-pink:      #a03050;   /* тёмно-розовый для кнопок hover */
+  --neon-purple:    #9b4f6b;
+
+  --bg-main:        #faf4f5;   /* очень тёплый кремово-розовый фон */
+  --bg-card:        #ffffff;   /* белые карточки — чёткий контраст с фоном */
+  --bg-card-hover:  #fff8f9;   /* лёгкий розовый при hover */
+  --bg-input:       #ffffff;
+  --border-color:   #e0c8cc;   /* розово-бежевая граница */
+
+  --text-main:      #3d1f26;   /* тёмно-малиновый, читабельный */
+  --text-secondary: #7a4a55;   /* средний розово-бурый */
+  --text-muted:     #b08890;   /* приглушённый розовый */
+
+  --card-shadow:    0 2px 12px rgba(192,96,110,0.07);
+  --header-bg:      rgba(250,244,245,0.95);
+  --header-border:  rgba(192,96,110,0.15);
+  --sidebar-bg:     #fff8f9;
+  --sidebar-border: #e0c8cc;
+  --header-height:  68px;
+}
+[data-theme="light"] body {
+  background-color: #faf4f5;           /* фолбэк пока грузится картинка */
+  background-image: url('/src/images/business-background-vector-blue-abstract-style_53876-126697.avif');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+/* ── СБРОС ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  transition: background 0.25s, color 0.25s;
+}
+
+#app {
+  max-width: none !important;
+  padding: 0 !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+/* ── СКРОЛЛБАР ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+/* ── КОНТЕЙНЕР ─────────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+@media (max-width: 768px) { .container { padding: 0 16px; } }
+
+/* ── ИНПУТЫ ────────────────────────────────── */
+input, select, textarea {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-main);
+  padding: 11px 14px;
+  border-radius: 10px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 0 3px rgba(192,96,110,0.12);
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+option { background: #ffffff; color: #3d1f26; }
